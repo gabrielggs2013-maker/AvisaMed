@@ -1,0 +1,485 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d2d50"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><style>body{margin:0}[hidden]{display:none!important}</style><title>AvisaMed Paciente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: app de celular com cabeçalho, tela rolável e cinco abas; visual claro único */
+:root{
+  --fundo:#dde8f0; --tela:#f3f8fa; --cartao:#fff; --navy:#0d2d50; --petroleo:#0b5873;
+  --teal:#14b8a6; --teal-forte:#0b7f78; --teal-claro:#e2f6f3; --menta:#55e0d0;
+  --texto:#10263f; --suave:#546a7e; --linha:#e0e9ef; --branco:#fff;
+  --alerta:#7c5200; --alerta-claro:#fff2d3;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--fundo);color:var(--texto);font:15px/1.45 Inter,system-ui,sans-serif}
+#app{height:100%;max-width:430px;margin:0 auto;background:var(--tela);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:center;justify-content:space-between;padding-block:11px;background:var(--cartao);border-bottom:1px solid var(--linha)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;color:var(--navy)}
+.logo svg{width:30px;height:30px}
+.logo b{color:var(--teal-forte)}
+.demo{font-size:11px;color:var(--suave)}
+main{flex:1;min-height:0;overflow-y:auto;padding-block:16px 24px;display:flex;flex-direction:column;gap:12px}
+main>*{flex-shrink:0}
+h1{font-size:22px;line-height:1.25;margin:0;color:var(--navy);text-wrap:balance}
+h2{font-size:16px;margin:6px 0 0;color:var(--navy)}
+p{margin:0}
+.suave{color:var(--suave);font-size:13px}
+button,input,select,textarea{font-family:inherit;color:var(--texto)}
+button{cursor:pointer;font-size:15px;font-weight:600;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--linha);background:var(--cartao)}
+button.pri{background:var(--teal);border-color:var(--teal);color:var(--navy);font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--teal-forte);outline-offset:2px}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.heroi{background:linear-gradient(150deg,var(--navy) 35%,var(--petroleo));color:var(--branco);border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+.heroi h1,.heroi h2{color:var(--branco)}
+.heroi em{font-style:normal;color:var(--menta)}
+.busca{color:var(--suave);display:flex;align-items:center;gap:8px;background:var(--cartao);border:1px solid var(--linha);border-radius:12px;padding:0 12px}
+.busca input{border:0;background:transparent;font-size:15px;min-height:46px;width:100%;min-width:0}
+.busca:focus-within{outline:3px solid var(--menta)}
+.busca input:focus-visible{outline:0}
+svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chips button{flex:none;border-radius:99px;min-height:38px;padding:6px 14px;font-size:14px}
+.chips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--branco)}
+.atalhos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.atalhos button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border-radius:16px}
+.atalhos svg{color:var(--teal-forte);width:26px;height:26px}
+#lista{display:flex;flex-direction:column;gap:12px}
+button.clinica{text-align:left;font-weight:400;display:flex;flex-direction:column;gap:10px;border-radius:16px;padding:14px}
+.id{display:flex;align-items:center;gap:12px}
+.id strong{display:block}
+.sigla{width:42px;height:42px;flex:none;border-radius:12px;background:var(--teal-claro);color:var(--teal-forte);display:grid;place-items:center;font-weight:700}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;background:var(--teal-claro);color:var(--teal-forte);border-radius:99px;padding:3px 9px}
+.tag.espera{background:var(--alerta-claro);color:var(--alerta)}
+dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:2px dashed var(--linha);padding-top:12px}
+dt{font-size:12px;color:var(--suave)}
+dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.linha{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.placar{align-items:center;text-align:center;padding:22px 16px}
+.posicao{font-size:72px;font-weight:800;line-height:1;color:var(--menta);font-variant-numeric:tabular-nums}
+.barra{width:100%;height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.barra i{display:block;height:100%;background:var(--menta);transition:width .4s}
+.previsao{width:100%;background:rgba(255,255,255,.1);border-radius:12px;padding:12px}
+.aviso{background:var(--alerta-claro);color:var(--alerta);border-radius:12px;padding:11px 13px;font-size:13px}
+/* abertura e passo a passo */
+.abertura{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding-block:40px 28px;overflow-y:auto;background:linear-gradient(160deg,var(--navy) 40%,var(--petroleo));color:var(--branco)}
+.abertura .logo{color:var(--branco);font-size:26px}
+.abertura .logo svg{width:46px;height:46px}
+.abertura .logo b{color:var(--menta)}
+.abertura h1{color:var(--branco);font-size:32px;margin-bottom:14px}
+.abertura em{font-style:normal;color:var(--menta)}
+.passo{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;min-height:300px}
+.passo .bola{width:112px;height:112px;border-radius:32px;background:var(--teal-claro);color:var(--teal-forte);display:grid;place-items:center}
+.passo .bola svg{width:56px;height:56px;stroke-width:1.6}
+.pontos{display:flex;gap:8px}
+.pontos i{width:8px;height:8px;border-radius:99px;background:var(--linha)}
+.pontos i.on{width:24px;background:var(--teal)}
+.abertura .passo h1{color:var(--navy);font-size:24px;margin:0}
+.cad{display:flex;flex-direction:column;gap:12px}
+.cad>*{flex-shrink:0}
+.abertura .cad .logo{color:var(--navy);font-size:19px}
+.abertura .cad .logo svg{width:30px;height:30px}
+.abertura .cad .logo b{color:var(--teal-forte)}
+.abertura .cad h1{color:var(--navy);font-size:24px;margin:8px 0 0}
+.cad label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.cad input{font-size:16px;min-height:48px;width:100%;border:1px solid var(--linha);border-radius:12px;padding:10px 12px;background:var(--cartao)}
+details textarea,details>button{margin-top:10px;width:100%}
+/* painel de agendamento */
+#folha{position:absolute;inset:0;z-index:4;background:rgba(13,45,80,.6);display:flex;align-items:flex-end}
+#folha>div{width:100%;max-height:94%;overflow-y:auto;background:var(--tela);border-radius:22px 22px 0 0;padding-block:18px;display:flex;flex-direction:column;gap:10px}
+#folha>div>*{flex-shrink:0}
+.preco{font-size:12px;font-weight:400;color:var(--suave);white-space:nowrap}
+.servicos{display:flex;flex-direction:column;gap:8px}
+.servicos button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font-weight:500;font-size:14px}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grade small{display:block;font-weight:400;font-size:12px}
+.servicos button[aria-pressed="true"]{background:var(--teal-claro);border-color:var(--teal)}
+.grade button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--branco)}
+.acoes{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.notas{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.notas button{padding:0}
+details{background:var(--cartao);border:1px solid var(--linha);border-radius:12px;padding:12px 14px}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:8px;color:var(--suave);font-size:14px}
+textarea{font-size:15px;width:100%;border:1px solid var(--linha);border-radius:12px;padding:10px;background:var(--cartao)}
+nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--cartao);border-top:1px solid var(--linha);padding-block:6px}
+nav.pad{padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
+nav button{text-align:center;line-height:1.15;justify-content:flex-start;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:4px 0;color:var(--suave)}
+nav button[aria-current="page"]{color:var(--teal-forte)}
+#notif{position:absolute;left:12px;right:12px;top:10px;z-index:6;background:var(--navy);color:var(--branco);border:1px solid var(--menta);text-align:left;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:desce .35s ease-out}
+#notif strong{display:block;color:var(--menta)}
+@keyframes desce{from{transform:translateY(-140%)}}
+@media (prefers-reduced-motion:reduce){#notif{animation:none}.barra i{transition:none}}
+/* acabamento */
+button{transition:transform .12s,box-shadow .12s}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.3;cursor:default}
+.cartao,button.clinica,.atalhos button,details{border-color:transparent;border-radius:20px;box-shadow:0 8px 22px -14px rgba(13,45,80,.35)}
+button.pri{background:linear-gradient(135deg,#12b3a2,#5ce3d2);border:0;border-radius:14px;box-shadow:0 8px 18px -8px rgba(20,184,166,.7)}
+.heroi{position:relative;overflow:hidden;border-radius:24px;box-shadow:0 14px 28px -16px rgba(13,45,80,.7)}
+.heroi::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-70px;top:-80px;background:radial-gradient(circle,rgba(85,224,208,.4),transparent 70%);pointer-events:none}
+.abertura:first-child{background-image:radial-gradient(circle at 90% 12%,rgba(85,224,208,.35),transparent 45%),linear-gradient(160deg,var(--navy) 40%,var(--petroleo))}
+.sigla{background:linear-gradient(135deg,var(--petroleo),var(--teal));color:#fff;border-radius:14px}
+#lista>:nth-child(2) .sigla{background:linear-gradient(135deg,#3446a0,#5b8def)}
+#lista>:nth-child(3) .sigla{background:linear-gradient(135deg,#8a3d7c,#d9719f)}
+#lista>:nth-child(4) .sigla{background:linear-gradient(135deg,#a85a12,#e9a23b)}
+.atalhos svg{width:42px;height:42px;padding:9px;border-radius:14px;background:var(--teal-claro)}
+nav svg.ic{width:46px;height:28px;padding:4px 0;border-radius:99px}
+nav button[aria-current="page"] svg{background:var(--teal-claro)}
+.ver{font-size:13px;font-weight:700;color:var(--teal-forte)}
+.cal{background:var(--cartao);border-radius:20px;padding:12px;box-shadow:0 8px 22px -14px rgba(13,45,80,.35)}
+.mes{display:flex;justify-content:space-between;align-items:center}
+.mes strong::first-letter{text-transform:uppercase}
+.mes button{width:42px;min-height:40px;padding:0;font-size:22px}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;text-align:center}
+.dias>*{height:40px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.dias b{font-size:12px;color:var(--suave);height:24px}
+.dias span{color:#a9bac7}
+.dias button{min-height:0;padding:0;border:0;border-radius:12px;background:var(--teal-claro);color:var(--navy)}
+.dias button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.legenda{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--suave);margin-top:8px}
+.legenda i{width:12px;height:12px;border-radius:4px;background:var(--teal-claro);border:1px solid var(--teal)}
+.linha strong{text-align:right}
+.total{border-top:2px dashed var(--linha);padding-top:12px}
+.total strong{font-size:24px;color:var(--teal-forte)}
+.ok{align-self:center;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:34px;color:#fff;background:linear-gradient(135deg,#0b7f78,#2fd0bc);animation:pop .4s ease-out}
+@keyframes pop{from{transform:scale(.4)}}
+@media (prefers-reduced-motion:reduce){.ok{animation:none}button{transition:none}}
+.escolha{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px}
+.escolha span:nth-of-type(1){flex:1}
+.escolha span:nth-of-type(1)::first-letter{text-transform:uppercase}
+.escolha svg{color:var(--teal-forte)}
+button.demo{border:1px dashed var(--suave);background:transparent;color:var(--suave);font-size:13px}
+#instalar{display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;padding-block:8px;border-bottom:1px solid var(--teal)}
+#instalar span{flex:1;font-size:13px;line-height:1.3}
+#instalar button{min-height:38px;padding:4px 14px;font-size:14px}
+#instalar .x{border:0;background:transparent;color:#fff;min-width:38px;padding:4px}
+</style>
+
+<div id="app">
+  <div id="instalar" class="pad" hidden></div>
+  <section id="abertura" class="abertura pad"></section>
+  <header class="pad" hidden><div class="logo"></div><span class="demo">Demonstração</span></header>
+  <button id="notif" hidden aria-live="assertive"></button>
+  <main class="pad" hidden></main>
+  <nav class="pad" aria-label="Menu principal" hidden></nav>
+  <div id="folha" role="dialog" aria-modal="true" aria-label="Agendamento" hidden></div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 3h10v8h8v10h-8v8H11v-8H3V11h8z" style="fill:var(--teal-forte)"/><path d="M5 16h6l3-5 4 10 3-5h6" style="fill:none;stroke:var(--branco);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/></svg><span>Avisa<b>Med</b></span>';
+const D = {
+  inicio:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
+  clinicas:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
+  consultas:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  fila:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  conta:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.5-4 3.500-6 7.500-6s7 2 7.500 6"/>',
+  exame:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+  local:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  sino:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/>',
+  escudo:'<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6zM9 12l2 2 4-4"/>'
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${D[n]}</svg>`;
+const ABAS = [['inicio','Início'],['clinicas','Clínicas'],['consultas','Consultas'],['fila','Fila'],['conta','Dados pessoais']];
+const CLINICAS = [
+  {sigla:'CS',km:'0,8',nome:'Clínica Saúde',bairro:'Centro',tags:['Cardiologia','Clínica geral','Exames'],serv:[['Consulta cardiologia',220],['Consulta clínica geral',150],['Eletrocardiograma',80]]},
+  {sigla:'VP',km:'1,4',nome:'Clínica Vida Plena',bairro:'Centro',tags:['Clínica geral','Cardiologia'],serv:[['Consulta clínica geral',150],['Consulta cardiologia',220],['Eletrocardiograma',80]]},
+  {sigla:'DH',km:'2,3',nome:'Consultório Dra. Helena Duarte',bairro:'Bairro Norte',tags:['Dermatologia'],serv:[['Consulta dermatologia',200],['Retorno dermatologia',120]]},
+  {sigla:'IH',km:'3,1',nome:'Centro de Imagem Horizonte',bairro:'Zona Sul',tags:['Exames'],serv:[['Exame de sangue',35],['Raio-X',90],['Ultrassonografia',140]]}
+];
+const HOJE = new Date(); HOJE.setHours(0,0,0,0);
+const soma = n => new Date(HOJE.getFullYear(),HOJE.getMonth(),HOJE.getDate()+n);
+const curta = t => new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+const livre = (d,c) => d>=HOJE && d<=soma(60) && HORAS.some((_,i)=>horaLivre(d.getTime(),c,i)) && d.getDay()!==0 && !['25/12','01/01'].includes(curta(d)) && (d.getDate()+c*2)%7!==0;
+const horaLivre = (t,c,i) => (new Date(t).getDate()+c+i)%3!==0 && (t>HOJE.getTime() || HORAS[i]>new Date().toTimeString().slice(0,5));
+function calendario(p){
+  const ini=HOJE, fim=soma(60), m=new Date(ini.getFullYear(),ini.getMonth()+p.mes,1);
+  const ultimo=(fim.getFullYear()-ini.getFullYear())*12+fim.getMonth()-ini.getMonth();
+  let g=['D','S','T','Q','Q','S','S'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(m.getDay());
+  for(let d=new Date(m); d.getMonth()===m.getMonth(); d.setDate(d.getDate()+1)){
+    const t=d.getTime(), n=d.getDate();
+    g+=livre(d,p.c)?`<button data-dia="${t}" aria-label="${curta(t)} disponível" aria-pressed="${p.dia===t}">${n}</button>`:`<span>${n}</span>`;
+  }
+  const seta=(v,txt,rot,off)=>`<button data-mes="${v}" aria-label="${rot}" ${off?'disabled':''}>${txt}</button>`;
+  return `<div class="cal"><div class="mes">${seta(-1,'‹','Mês anterior',p.mes===0)}<strong>${m.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</strong>${seta(1,'›','Próximo mês',p.mes===ultimo)}</div>
+    <div class="dias">${g}</div><p class="legenda"><i></i>Dias disponíveis</p></div>`;
+}
+const HORAS = ['08:00','09:20','10:40','14:00','15:20','16:00'];
+const PASSOS = [
+  ['clinicas','Encontre e agende','Busque clínicas cadastradas e peça o horário da sua consulta ou exame pelo celular.'],
+  ['sino','Acompanhe sua fila','Veja sua posição e a previsão de espera, e receba um aviso quando sua vez estiver próxima. A previsão é uma estimativa.'],
+  ['escudo','Seus dados protegidos','Pedimos só os dados necessários para agendar e acompanhar seu atendimento.']
+];
+const novo = () => ({tela:'abertura',passo:0,user:null,local:null,modo:'criar',auth:null,pendente:null,seq:0,busca:'',filtro:'Todas',folha:null,pedidos:[],frente:3,atendido:false,nota:null,relato:false});
+const CHAVE = 'avisamed-v2';
+let cadastros = [];
+try{ const s=JSON.parse(localStorage.getItem(CHAVE)); if(Array.isArray(s)) cadastros=s.filter(c=>c&&typeof c.nome==='string'&&typeof c.cpf==='string'&&typeof c.hash==='string'); }catch{}
+const salvar = () => { try{ localStorage.setItem(CHAVE,JSON.stringify(cadastros)); }catch{} };
+let e = novo();
+const digitos = v => v.replace(/\D/g,'').slice(0,11);
+const mascara = v => digitos(v).replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+const cifrar = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function agendar(x){
+  const c=CLINICAS[x.c];
+  const a={codigo:'AG-'+String(++e.seq).padStart(3,'0'),servico:c.serv[x.serv][0],clinica:c.nome,data:new Date(x.dia).toLocaleDateString('pt-BR'),hora:HORAS[x.hora],dia:x.dia};
+  e.pedidos.push(a); return a;
+}
+function entrar(u){
+  e.user=u;
+  if(!e.pendente){ e.tela='conta'; return; }
+  const a=agendar(e.pendente); e.pendente=null; e.tela='consultas';
+  avisar('Agendamento confirmado',`${a.clinica}, ${a.data} às ${a.hora}.`);
+}
+const primeiro = () => esc(e.user.nome.split(' ')[0]);
+const iniciais = n => { const p=n.split(' '); return esc((p[0][0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase()); };
+
+const limpo = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esc = s => s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const reais = v => 'R$ '+v+',00';
+
+function lista(){
+  const q = limpo(e.busca.trim());
+  const r = CLINICAS.map((c,i)=>[c,i]).filter(([c])=>(e.filtro==='Todas'||c.tags.includes(e.filtro)) && (!q||limpo([c.nome,c.bairro,...c.tags,...c.serv.map(s=>s[0])].join(' ')).includes(q)));
+  return r.map(([c,i])=>`<button class="clinica" data-clinica="${i}">
+    <span class="id"><span class="sigla">${c.sigla}</span><span><strong>${c.nome}</strong><span class="suave">${c.bairro}${e.local?` · ${c.km} km`:''}</span></span></span>
+    <span class="tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</span>
+    <span class="ver">Ver dias disponíveis ›</span></button>`).join('')
+    || '<p class="suave">Nenhuma clínica encontrada. Tente outro nome ou escolha "Todas".</p>';
+}
+const campo = () => `<label class="busca">${ic('clinicas')}<input id="busca" type="search" aria-label="Buscar" placeholder="Clínica, especialidade ou exame" value="${esc(e.busca)}"></label>`;
+const chips = () => `<div class="chips">${['Todas','Clínica geral','Cardiologia','Dermatologia','Exames'].map(t=>`<button data-filtro="${t}" aria-pressed="${e.filtro===t}">${t}</button>`).join('')}</div>`;
+
+const daFila = () => e.pedidos.find(p=>p.demo||p.dia===HOJE.getTime());
+const cancelar = c => `<button data-cancela="${c.codigo}">${c.cancelar?'Toque de novo para cancelar':'Cancelar agendamento'}</button>`;
+function ficha(c){
+  const vez=c===daFila();
+  const sit=!vez?'Confirmado':e.atendido?'Atendimento concluído':e.frente===0?'É a sua vez':'Confirmado, aguardando atendimento';
+  return `<article class="cartao">
+    <div class="linha"><b>${c.codigo}</b><span class="tag">${sit}</span></div>
+    <div><h2>${c.servico}</h2><p class="suave">${c.clinica}</p></div>
+    <dl><div><dt>Paciente</dt><dd>${esc(e.user.nome)}</dd></div><div><dt>Data</dt><dd>${c.data}</dd></div>
+    <div><dt>Horário previsto</dt><dd>${c.hora}</dd></div>${vez&&!e.atendido?`<div><dt>Pessoas à frente</dt><dd>${e.frente}</dd></div>`:''}</dl>
+    ${vez&&e.atendido?'':`${vez?'<button class="pri" data-ir="fila">Acompanhar fila</button>':''}${cancelar(c)}`}
+  </article>`;
+}
+const vazio = (titulo,texto) => `<h1>${titulo}</h1><div class="cartao"><p>${texto}</p><button class="pri" data-atalho="Todas">Marcar consulta ou exame</button></div>`;
+const gps = () => e.local?'':`<button data-acao="gps">${ic('local')} Ativar localização</button>`;
+function escolha(){
+  const x=e.pendente;
+  return `<h1>Dados pessoais</h1>
+  ${x?`<p class="aviso">Para confirmar ${CLINICAS[x.c].serv[x.serv][0]}, ${curta(x.dia)} às ${HORAS[x.hora]}, entre ou crie seu cadastro.</p>`:'<p class="suave">Entre na sua conta ou crie um cadastro para agendar e acompanhar sua fila.</p>'}
+  <button class="pri" data-modo="entrar">Entrar</button><button data-modo="criar">Cadastrar</button>
+  ${x?'<button data-acao="descartar">Desistir deste agendamento</button>':''}`;
+}
+function formulario(){
+  const campo=(id,rotulo,extra='')=>`<label>${rotulo}<input id="${id}" autocomplete="off" maxlength="80" ${extra}></label>`;
+  const criar=e.modo==='criar', x=e.pendente;
+  return `<h1>Dados pessoais</h1>
+  <button data-acao="authvoltar">‹ Voltar</button>
+  <div class="cad">${criar?campo('nome','Nome completo'):''}${campo('cpf','CPF','inputmode="numeric"')}
+  ${criar?campo('email','E-mail','type="email"')+campo('fone','Telefone com DDD','type="tel"')+campo('end','Endereço'):''}
+  ${campo('senha','Senha','type="password"')}${criar?campo('conf','Confirmar senha','type="password"'):''}
+  <p class="aviso" id="errocad" role="alert" hidden></p>
+  <button class="pri" data-acao="${criar?'cadastrar':'login'}">${criar?'Criar cadastro':'Entrar'}</button>
+  ${criar?'<button data-acao="exemplo">Preencher com exemplo</button>':''}
+  ${x?'<button data-acao="descartar">Desistir deste agendamento</button>':''}
+  <p class="suave">Demonstração: use dados fictícios. Eles ficam só neste aparelho.</p></div>`;
+}
+
+const TELAS = {
+  inicio:()=>`<div class="heroi"><h1>${e.user?`Olá, ${primeiro()}`:'Olá!'}</h1><p>Encontre clínicas, agende consultas e <em>acompanhe sua fila</em> em um só lugar.</p>${campo()}</div>
+    <div class="atalhos">
+      <button data-atalho="Todas">${ic('consultas')}Marcar consulta</button>
+      <button data-atalho="Exames">${ic('exame')}Marcar exame</button>
+      <button data-ir="fila">${ic('fila')}Ver minha fila</button>
+      <button data-ir="consultas">${ic('sino')}Minhas consultas</button>
+    </div>
+    <h2>Busque por especialidade</h2>${chips()}<h2>${e.local?'Clínicas próximas':'Clínicas para começar'}</h2><div id="lista">${lista()}</div>`,
+  clinicas:()=>`<h1>${e.local?'Clínicas próximas':'Clínicas'}</h1>${gps()}${e.local?'<p class="suave">Distâncias simuladas para a demonstração.</p>':''}${campo()}${chips()}<div id="lista">${lista()}</div>`,
+  consultas:()=>e.pedidos.length?`<h1>Consultas e exames</h1>${e.pedidos.map(ficha).join('')}<button data-atalho="Todas">Marcar nova consulta ou exame</button>`:vazio('Consultas e exames','Você ainda não tem agendamentos.'),
+  fila(){
+    const q=daFila();
+    if(!q){
+      const px=[...e.pedidos].sort((a,b)=>a.dia-b.dia||a.hora.localeCompare(b.hora))[0];
+      if(!px) return vazio('Sua fila','Marque uma consulta ou exame. A fila abre no dia do atendimento.');
+      return `<h1>Sua fila</h1><div class="cartao"><span class="tag espera">Fila ainda fechada</span><p>Sua fila abre no dia da consulta: <strong>${px.data}, às ${px.hora}</strong>.</p><p class="suave">${px.servico}, ${px.clinica}</p>${cancelar(px)}</div>
+      <button class="demo" data-demo="${px.codigo}">Demonstração: simular o dia da consulta</button>`;
+    }
+    if(e.atendido) return `<h1>Como foi usar o AvisaMed?</h1>${e.nota===null
+      ?`<p class="suave">Dê uma nota de 0 a 10.</p><div class="notas">${[...Array(11).keys()].map(n=>`<button data-nota="${n}">${n}</button>`).join('')}</div>`
+      :`<div class="cartao"><span class="tag">Nota ${e.nota} registrada</span><p>Obrigado, ${primeiro()}. Sua avaliação ajuda a melhorar o atendimento.</p></div><button class="pri" data-ir="inicio">Voltar ao início</button>`}`;
+    const f=e.frente;
+    return `<h1>Sua fila</h1>
+    <div class="heroi placar" aria-live="polite"><p>${q.clinica}<br>${q.servico}</p>
+      ${f?`<p class="suave" style="color:var(--branco)">Sua posição na fila</p><div class="posicao">${f+1}º</div><p>${f} ${f===1?'pessoa':'pessoas'} à sua frente</p>`:'<div class="posicao" style="font-size:40px">É a sua vez</div><p>Dirija-se à recepção.</p>'}
+      <div class="barra"><i style="width:${(4-f)*25}%"></i></div>
+      <div class="previsao">${f?`Previsão de atendimento: cerca de ${f*7} min`:'Senha '+q.codigo}</div>
+    </div>
+    <button class="pri" data-acao="andar">${f?'Simular atualização da clínica':'Simular fim do atendimento'}</button>
+    <p class="suave">A previsão é uma estimativa e pode mudar por atrasos e prioridades. O app não adianta o atendimento. Depende da internet e da atualização da clínica; se notar diferença, confirme na recepção.</p>
+    ${cancelar(q)}`;
+  },
+  conta(){
+    const u=e.user; if(!u) return e.auth?formulario():escolha();
+    const dados=[['Nome completo',u.nome],['CPF',`***.${u.cpf.slice(3,6)}.${u.cpf.slice(6,9)}-**`],['E-mail',u.email],['Telefone',u.fone],['Endereço',u.end]];
+    return `<h1>Dados pessoais</h1><div class="cartao">${dados.map(([r,v])=>`<div><span class="suave">${r}</span><br><strong>${esc(v)}</strong></div>`).join('')}</div>
+    <details ${e.relato?'open':''}><summary>Dúvidas</summary>${e.relato?'<p><span class="tag">Dúvida registrada nesta demonstração</span></p>'
+      :'<textarea id="msg" rows="3" aria-label="Escreva sua dúvida" placeholder="Escreva sua dúvida"></textarea><button class="pri" data-acao="relatar">Enviar</button>'}</details>
+    <button data-acao="logout">Sair da conta</button>
+    <button data-acao="passos">Rever o passo a passo</button><button data-acao="reiniciar">Reiniciar e apagar cadastros</button>
+    <p class="suave">Protótipo para apresentação. Clínicas e valores são fictícios e nada é enviado.</p>`;
+  }
+};
+
+function abertura(){
+  if(e.tela==='abertura') return `<div class="logo">${LOGO}</div>
+    <div><h1>Encontre clínicas, agende consultas e <em>acompanhe sua fila</em> em um só lugar.</h1><p>Sua saúde, mais perto de você.</p></div>
+    <button class="pri" data-acao="comecar">Começar</button>`;
+  if(e.tela==='local') return `<div class="passo"><div class="bola">${ic('local')}</div><h1>Clínicas perto de você</h1><p>Autorize o uso do GPS do celular para ver as clínicas mais próximas.</p></div>
+    <div style="display:flex;flex-direction:column;gap:10px"><button class="pri" data-acao="gps">Permitir localização</button><button data-acao="semgps">Agora não</button></div>`;
+  const [i,t,d]=PASSOS[e.passo];
+  return `<div class="passo"><div class="bola">${ic(i)}</div><h1>${t}</h1><p>${d}</p></div>
+    <div class="pontos" style="justify-content:center" role="img" aria-label="Passo ${e.passo+1} de 3">${PASSOS.map((_,n)=>`<i class="${n===e.passo?'on':''}"></i>`).join('')}</div>
+    <div style="display:flex;flex-direction:column;gap:10px"><button class="pri" data-acao="passo">Continuar</button>
+    <button data-acao="pular" ${e.passo<2?'':'style="visibility:hidden"'}>Pular</button></div>`;
+}
+
+function painel(){
+  const p=e.folha, c=CLINICAS[p.c];
+  if(p.feito) return `<div class="pad"><div class="ok" aria-hidden="true">✓</div><h1 style="text-align:center">Agendamento confirmado</h1><p class="suave" style="text-align:center">Pagamento na clínica, no dia do atendimento.</p>${ficha(p.feito).replace(/<button[\s\S]*<\/button>/,'')}<button class="pri" data-acao="verconsultas">Ver minhas consultas</button></div>`;
+  const op=(attr,v,sel,txt)=>`<button data-${attr}="${v}" aria-pressed="${sel===v}">${txt}</button>`;
+  const topo=`<div class="id"><span class="sigla">${c.sigla}</span><span><strong>${c.nome}</strong><span class="suave">${c.bairro}</span></span></div>`;
+  if(p.resumo) return `<div class="pad">${topo}<h1>Confira e confirme</h1>
+    <div class="cartao"><div class="linha"><span class="suave">Serviço</span><strong>${c.serv[p.serv][0]}</strong></div>
+    <div class="linha"><span class="suave">Data</span><strong>${new Date(p.dia).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})}</strong></div>
+    <div class="linha"><span class="suave">Horário</span><strong>${HORAS[p.hora]}</strong></div>
+    <div class="linha total"><span>Valor a pagar na clínica</span><strong>${reais(c.serv[p.serv][1])}</strong></div></div>
+    <p class="aviso">O pagamento é feito na clínica, no dia do atendimento. Nada é cobrado pelo app.</p>
+    <div class="acoes"><button data-acao="voltar">Voltar</button><button class="pri" data-acao="confirmar">Confirmar agendamento</button></div></div>`;
+  return `<div class="pad">${topo}
+    <h2>1. Escolha o serviço</h2><div class="servicos">${c.serv.map(([n],i)=>op('serv',i,p.serv,n)).join('')}</div>
+    <h2>2. Escolha o dia</h2><button class="escolha" data-acao="cal" aria-expanded="${!!p.aberto}">${ic('consultas')}<span>${p.dia?new Date(p.dia).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'}):'Selecionar dia'}</span><span aria-hidden="true">${p.aberto?'▴':'▾'}</span></button>${p.aberto?calendario(p):''}
+    <h2>3. Escolha o horário</h2>${p.dia&&!p.aberto?`<p class="suave">Horários livres em ${curta(p.dia)}</p><div class="grade">${HORAS.map((h,i)=>horaLivre(p.dia,p.c,i)?op('hora',i,p.hora,h):'').join('')}</div>`:'<p class="suave">Escolha o dia para ver os horários livres.</p>'}
+    ${p.erro?'<p class="aviso" role="alert">Escolha o serviço, o dia e o horário.</p>':''}
+    <div class="acoes"><button data-acao="fechar">Voltar</button><button class="pri" data-acao="solicitar">Continuar</button></div></div>`;
+}
+
+function desenhar(subir){
+  const fora = ['abertura','passos','local'].includes(e.tela);
+  $('#abertura').hidden = !fora;
+  document.querySelectorAll('header,main,nav').forEach(x=>x.hidden=fora);
+  if(fora){
+    const a=$('#abertura'); a.innerHTML=abertura();
+    a.style.cssText = e.tela!=='abertura'?'background:var(--tela);color:var(--texto)':'';
+    if(subir) a.scrollTop=0;
+  } else {
+    $('main').innerHTML=TELAS[e.tela]();
+    $('nav').innerHTML=ABAS.map(([id,n])=>`<button data-ir="${id}" ${e.tela===id?'aria-current="page"':''}>${ic(id)}${n}</button>`).join('');
+    if(subir) $('main').scrollTop=0;
+  }
+  const f=$('#folha'), antes=f.firstElementChild?.scrollTop||0;
+  f.hidden=!e.folha; f.innerHTML=e.folha?painel():'';
+  if(e.folha) f.firstElementChild.scrollTop = e.folha.feito||e.folha.resumo?0:antes;
+}
+let relogio;
+function avisar(t,x){
+  const n=$('#notif'); n.innerHTML=`<strong>${t}</strong>${x}`; n.hidden=false;
+  clearTimeout(relogio); relogio=setTimeout(()=>n.hidden=true,5000);
+}
+
+$('header .logo').innerHTML=LOGO;
+/* instalação: só no site publicado (com manifesto), fora do app já instalado */
+let pedido=null, dispensado=false, ajuda=false;
+const hospedado=!!document.querySelector('link[rel=manifest]');
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const instalado=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function barra(){
+  const b=$('#instalar'), ok=hospedado&&!dispensado&&!instalado()&&(pedido||ios);
+  b.hidden=!ok; if(!ok) return;
+  b.innerHTML=ajuda?'<span>No iPhone: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</span><button class="x" data-acao="fecharinstalar" aria-label="Fechar">✕</button>'
+    :'<span><b>Baixe o AvisaMed</b> no seu celular</span><button class="pri" data-acao="instalar">Baixar</button><button class="x" data-acao="fecharinstalar" aria-label="Fechar">✕</button>';
+}
+addEventListener('beforeinstallprompt',ev=>{ ev.preventDefault(); pedido=ev; barra(); });
+addEventListener('appinstalled',()=>{ pedido=null; barra(); });
+barra();
+$('#app').addEventListener('input',ev=>{ if(ev.target.id==='cpf') ev.target.value=mascara(ev.target.value); if(ev.target.id==='busca'){ e.busca=ev.target.value; $('#lista').innerHTML=lista(); }});
+$('#app').addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&e.folha){ e.folha=null; desenhar(); }});
+$('#app').addEventListener('click',async ev=>{
+  const b=ev.target.closest('button'); if(!b) return;
+  if(b.id==='notif'){ b.hidden=true; e.folha=null; e.tela='fila'; return desenhar(true); }
+  const d=b.dataset;
+  if(d.ir){ e.tela=d.ir; return desenhar(true); }
+  if(d.atalho){ e.tela='clinicas'; e.filtro=d.atalho; e.busca=''; return desenhar(true); }
+  if(d.filtro){ e.filtro=d.filtro; const x=b.parentNode.scrollLeft; desenhar(); $('.chips').scrollLeft=x; return; }
+  if(d.clinica!==undefined){ e.folha={c:+d.clinica,serv:null,dia:null,hora:null,mes:0}; return desenhar(); }
+  for(const k of ['serv','dia','hora']) if(d[k]!==undefined){ e.folha[k]=+d[k]; e.folha.erro=false; if(k==='dia') Object.assign(e.folha,{aberto:false,hora:null}); return desenhar(); }
+  if(d.modo){ e.modo=d.modo; e.auth=d.modo; return desenhar(true); }
+  if(d.mes){ e.folha.mes+=+d.mes; return desenhar(); }
+  if(d.demo){ e.pedidos.find(p=>p.codigo===d.demo).demo=true; return desenhar(true); }
+  if(d.nota!==undefined){ e.nota=+d.nota; return desenhar(true); }
+  if(d.cancela){ const c=e.pedidos.find(p=>p.codigo===d.cancela);
+    if(c.cancelar){ if(c===daFila()){ Object.assign(e,{frente:3,atendido:false,nota:null}); $('#notif').hidden=true; } e.pedidos=e.pedidos.filter(p=>p!==c); } else c.cancelar=true; return desenhar(); }
+  if(d.acao==='instalar'){
+    if(pedido){ const x=pedido; pedido=null; x.prompt(); try{ await x.userChoice; }catch{} barra(); } else { ajuda=true; barra(); }
+    return; }
+  if(d.acao==='fecharinstalar'){ dispensado=true; barra(); return; }
+  switch(d.acao){
+    case 'comecar': e.tela='passos'; e.passo=0; break;
+    case 'passo': if(e.passo<2) e.passo++; else e.tela=e.local===null?'local':'inicio'; break;
+    case 'pular': e.tela=e.local===null?'local':'inicio'; break;
+    case 'gps':
+      try{ navigator.geolocation.getCurrentPosition(()=>{},()=>{},{timeout:8000}); }catch{}
+      e.local=true; e.tela='clinicas'; e.filtro='Todas'; e.busca=''; break;
+    case 'semgps': e.local=false; e.tela='inicio'; break;
+    case 'exemplo': Object.entries({nome:'Maria Silva',cpf:'000.000.000-00',email:'maria@exemplo.com',fone:'(00) 00000-0000',end:'Rua Exemplo, 100, Centro',senha:'123456',conf:'123456'}).forEach(([k,v])=>$('#'+k).value=v); $('#errocad').hidden=true; return;
+    case 'cadastrar': case 'login':{
+      const v=id=>$('#'+id)?.value.trim()||'', cpf=digitos(v('cpf')), senha=$('#senha').value;
+      const falha=(id,t)=>{ $('#errocad').textContent=t; $('#errocad').hidden=false; $('#'+id).focus(); };
+      if(d.acao==='login'){
+        const hash=await cifrar(cpf+':'+senha), u=cadastros.find(c=>c.cpf===cpf&&c.hash===hash);
+        if(!u) return falha('cpf','CPF ou senha incorretos.');
+        entrar(u); break; }
+      const nome=v('nome').replace(/\s+/g,' '), email=v('email'), fone=v('fone'), end=v('end');
+      if(nome.split(' ').length<2) return falha('nome','Digite o nome completo.');
+      if(cpf.length!==11) return falha('cpf','O CPF precisa ter 11 números.');
+      if(!/^\S+@\S+\.\S+$/.test(email)) return falha('email','Confira o e-mail.');
+      if(fone.replace(/\D/g,'').length<10) return falha('fone','Digite o telefone com DDD.');
+      if(end.length<5) return falha('end','Digite o endereço.');
+      if(senha.length<6) return falha('senha','A senha precisa ter pelo menos 6 caracteres.');
+      if(senha!==$('#conf').value) return falha('conf','As senhas não são iguais.');
+      if(cadastros.some(c=>c.cpf===cpf)) return falha('cpf','CPF já cadastrado. Toque em "Já tenho cadastro".');
+      const u={nome,cpf,email,fone,end,hash:await cifrar(cpf+':'+senha)}; cadastros.push(u); salvar(); entrar(u); break;}
+    case 'authvoltar': e.auth=null; break;
+    case 'descartar': e.pendente=null; break;
+    case 'logout': e={...novo(),tela:'conta',local:e.local,modo:'entrar'}; $('#notif').hidden=true; break;
+    case 'fechar': e.folha=null; break;
+    case 'solicitar':{
+      const p=e.folha, c=CLINICAS[p.c];
+      if(p.serv===null||p.dia===null||p.hora===null){ p.erro=true; desenhar(); $('#folha>div').scrollTop=9999; return; }
+      p.resumo=true; break;}
+    case 'cal': e.folha.aberto=!e.folha.aberto; desenhar(); return;
+    case 'voltar': e.folha.resumo=false; break;
+    case 'confirmar':{
+      const p=e.folha;
+      if(!e.user){ e.pendente={...p,resumo:false}; e.folha=null; e.modo='criar'; e.tela='conta'; break; }
+      p.feito=agendar(p); break;}
+    case 'verconsultas': e.folha=null; e.tela='consultas'; break;
+    case 'andar':
+      if(e.frente>0){ e.frente--;
+        if(e.frente===1) avisar('Sua vez está próxima','Falta 1 pessoa. Fique perto da recepção.');
+        if(e.frente===0) avisar('É a sua vez',`Dirija-se à recepção: ${daFila().clinica}.`);
+        desenhar(); return; }
+      e.atendido=true; $('#notif').hidden=true; break;
+    case 'relatar': if(!$('#msg').value.trim()){ $('#msg').focus(); return; } e.relato=true; desenhar(); return;
+    case 'passos': e.tela='passos'; e.passo=0; break;
+    case 'reiniciar': cadastros=[]; salvar(); e=novo(); $('#notif').hidden=true; break;
+    default: return;
+  }
+  desenhar(true);
+});
+desenhar();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></body></html>
